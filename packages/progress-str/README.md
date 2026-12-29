@@ -26,6 +26,21 @@ bar.render(0.25, 0.5, 1) // [---|--|-----|] 25%  50%  100%
 bar.render(0.5, undefined) // [---------|----------] 0.5 ---
 ```
 
+## Stacked shares
+
+Use `stackBar()` when the values represent parts of a single total.
+
+```ts
+import { stackBar } from 'progress-str'
+
+const bar = stackBar()
+bar.render(0.2, 0.3) // [xxyyy-----] 20% 30%
+```
+
+The ten cells fill from left to right in argument order, cycling through `x`, `y`, and `z`.
+Each percentage shows the original share, even if the bar fills up.
+Unknown values (`undefined`) display as `---` and take up no cells.
+
 ## Configure
 
 ```ts
